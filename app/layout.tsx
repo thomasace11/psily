@@ -11,6 +11,7 @@ import {
   Tangerine,
 } from "next/font/google";
 import "./globals.css";
+import Snowfall from "@/components/Snowfall";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -92,7 +93,10 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${cedarville.variable} ${dancingScript.variable} ${lora.variable} ${cinzelDeco.variable} ${cinzel.variable} ${ebGaramond.variable} ${tangerine.variable} ${monasans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col relative">
+        <Snowfall />
+        {children}
+      </body>
     </html>
   );
 }
