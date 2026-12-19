@@ -27,7 +27,8 @@ interface WindState {
 }
 
 export default function Snowfall() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const bgCanvasRef = useRef<HTMLCanvasElement>(null);
+  const fgCanvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number | null>(null);
   const snowflakesRef = useRef<Snowflake[]>([]);
   const windRef = useRef<WindState>({
@@ -48,14 +49,14 @@ export default function Snowfall() {
   const initSnowflakes = (width: number, height: number) => {
     // 3 depth layers with different counts
     const layerCounts = [
-      Math.floor((width * height) / 18000), // distant - more numerous, tiny
+      Math.floor((width * height) / 12000), // distant - more numerous, tiny
       Math.floor((width * height) / 25000), // medium
       Math.floor((width * height) / 45000), // foreground - fewer, larger
     ];
     // Cap total particles for performance
     const total = Math.min(
       layerCounts[0] + layerCounts[1] + layerCounts[2],
-      180,
+      240,
     );
 
     const flakes: Snowflake[] = [];
@@ -76,6 +77,8 @@ export default function Snowfall() {
           // Distant - tiny, slow, many
           radius = Math.random() * 0.6 + 0.4; // 0.4-1.0px
           baseSpeedY = Math.random() * 0.3 + 0.15; // 0.15-0.45
+          radius = Math.random() * 0.7 + 0.5; // 0.5-1.2px
+          baseSpeedY = Math.random() * 0.2 + 0.1; // 0.1-0.3
           opacity = Math.random() * 0.25 + 0.2; // 0.2-0.45
           swayAmplitude = Math.random() * 8 + 4; // 4-12px sway
           swayFrequency = Math.random() * 0.0008 + 0.0004; // Slow sway
@@ -83,6 +86,8 @@ export default function Snowfall() {
           // Medium - visible, natural speed
           radius = Math.random() * 0.8 + 1.0; // 1.0-1.8px
           baseSpeedY = Math.random() * 0.5 + 0.4; // 0.4-0.9
+          radius = Math.random() * 1.4 + 1.2; // 1.2-2.6px
+          baseSpeedY = Math.random() * 0.35 + 0.25; // 0.25-0.6
           opacity = Math.random() * 0.3 + 0.45; // 0.45-0.75
           swayAmplitude = Math.random() * 15 + 8; // 8-23px sway
           swayFrequency = Math.random() * 0.0012 + 0.0006; // Medium sway
@@ -90,6 +95,12 @@ export default function Snowfall() {
           // Foreground - larger, faster, fewer
           radius = Math.random() * 1.2 + 1.8; // 1.8-3.0px
           baseSpeedY = Math.random() * 0.6 + 0.7; // 0.7-1.3
+          // Foreground - larger, faster, fewer (with occasional extra-large flakes)
+          radius =
+            Math.random() < 0.2
+              ? Math.random() * 2.5 + 5.5 // 5.5-8.0px
+              : Math.random() * 2.2 + 2.2; // 2.2-4.4px
+          baseSpeedY = Math.random() * 0.4 + 0.45; // 0.45-0.85
           opacity = Math.random() * 0.25 + 0.65; // 0.65-0.9
           swayAmplitude = Math.random() * 25 + 15; // 15-40px sway
           swayFrequency = Math.random() * 0.0018 + 0.0008; // Faster sway
@@ -162,20 +173,21 @@ export default function Snowfall() {
       const height = window.innerHeight;
       dimensionsRef.current = { width, height };
 
-      const canvas = canvasRef.current;
-      if (canvas) {
-        // Cap DPR at 1.5 for performance
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        dprRef.current = dpr;
+      // Cap DPR at 1.5 for performance
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dprRef.current = dpr;
 
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
+      for (const canvas of [bgCanvasRef.current, fgCanvasRef.current]) {
+        if (canvas) {
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          canvas.style.width = `${width}px`;
+          canvas.style.height = `${height}px`;
 
-        const ctx = canvas.getContext("2d");
-        if (ctx) {
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
         }
       }
 
@@ -232,11 +244,13 @@ export default function Snowfall() {
   useEffect(() => {
     if (prefersReducedMotionRef.current) return;
 
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    const bgCanvas = bgCanvasRef.current;
+    const fgCanvas = fgCanvasRef.current;
+    if (!bgCanvas || !fgCanvas) return;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const bgCtx = bgCanvas.getContext("2d");
+    const fgCtx = fgCanvas.getContext("2d");
+    if (!bgCtx || !fgCtx) return;
 
     const snowflakes = snowflakesRef.current;
     const { width, height } = dimensionsRef.current;
@@ -278,12 +292,14 @@ export default function Snowfall() {
         wind.direction * wind.strength +
         wind.gustStrength * (wind.gustDuration > 0 ? 1 : 0);
 
-      // Clear canvas - single operation
-      ctx.clearRect(0, 0, width, height);
+      // Clear canvases - single operation each
+      bgCtx.clearRect(0, 0, width, height);
+      fgCtx.clearRect(0, 0, width, height);
 
       // Draw all snowflakes - batch by layer for efficiency
-      // We draw distant first, then medium, then foreground (painter's algorithm)
+      // Distant & medium go to background canvas; foreground goes to high z-index canvas
       for (let layer = 0; layer < 3; layer++) {
+        const targetCtx = layer === 2 ? fgCtx : bgCtx;
         for (const flake of snowflakes) {
           if (flake.layer !== layer) continue;
 
@@ -326,16 +342,17 @@ export default function Snowfall() {
           // Draw - no expensive filters, no beginPath per flake (batch later)
           const currentOpacity = flake.opacity * fadeFactor;
           if (currentOpacity > 0.02) {
-            ctx.globalAlpha = currentOpacity;
-            ctx.fillStyle = "#ffffff";
-            ctx.beginPath();
-            ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-            ctx.fill();
+            targetCtx.globalAlpha = currentOpacity;
+            targetCtx.fillStyle = "#ffffff";
+            targetCtx.beginPath();
+            targetCtx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+            targetCtx.fill();
           }
         }
       }
 
-      ctx.globalAlpha = 1;
+      bgCtx.globalAlpha = 1;
+      fgCtx.globalAlpha = 1;
 
       animationRef.current = requestAnimationFrame(animate);
     };
@@ -356,18 +373,33 @@ export default function Snowfall() {
   }
 
   return (
-    <canvas
-      ref={canvasRef}
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100%",
-        height: "100%",
-        pointerEvents: "none",
-        zIndex: 0,
-      }}
-      aria-hidden="true"
-    />
+    <>
+      <canvas
+        ref={bgCanvasRef}
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+        aria-hidden="true"
+      />
+      <canvas
+        ref={fgCanvasRef}
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          pointerEvents: "none",
+          zIndex: 9999,
+        }}
+        aria-hidden="true"
+      />
+    </>
   );
 }
