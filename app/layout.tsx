@@ -97,7 +97,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col relative">
         <SnowfallWrapper />
         <ChristmasDecor />
-        {children}
+        <div className="pt-11 flex-1">{children}</div>
       </body>
     </html>
   );
