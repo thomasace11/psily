@@ -32,7 +32,11 @@ export default function SnowAccumulation() {
       // Irregular height: thin layer with bumps and dips
       const baseHeight = 12 + Math.sin(i * 0.7) * 6 + Math.cos(i * 1.3) * 4;
       const randomBump = Math.random() * 5;
-      snowPoints.push({ x, y: height - baseHeight - randomBump, h: baseHeight + randomBump });
+      snowPoints.push({
+        x,
+        y: height - baseHeight - randomBump,
+        h: baseHeight + randomBump,
+      });
     }
 
     // Gentle sway animation for the snow surface
@@ -45,8 +49,8 @@ export default function SnowAccumulation() {
 
       // Snow color - slightly off-white with subtle blue tint
       const gradient = ctx.createLinearGradient(0, height - 40, 0, height);
-      gradient.addColorStop(0, "rgba(240, 248, 255, 0.9)");
-      gradient.addColorStop(1, "rgba(220, 230, 240, 0.85)");
+      gradient.addColorStop(0, "rgba(240, 248, 255, 0.95)");
+      gradient.addColorStop(1, "rgba(220, 230, 240, 0.9)");
 
       ctx.fillStyle = gradient;
       ctx.beginPath();
@@ -62,7 +66,12 @@ export default function SnowAccumulation() {
           const prev = snowPoints[i - 1];
           const cpX = (prev.x + p.x) / 2;
           const cpY = (prev.y + swayY) / 2;
-          ctx.quadraticCurveTo(prev.x, prev.y + Math.sin(time + (i - 1) * 0.5) * 0.5, cpX, cpY);
+          ctx.quadraticCurveTo(
+            prev.x,
+            prev.y + Math.sin(time + (i - 1) * 0.5) * 0.5,
+            cpX,
+            cpY,
+          );
         }
       }
 
@@ -71,7 +80,12 @@ export default function SnowAccumulation() {
       ctx.fill();
 
       // Add subtle shadow under snow for depth
-      const shadowGradient = ctx.createLinearGradient(0, height - 20, 0, height);
+      const shadowGradient = ctx.createLinearGradient(
+        0,
+        height - 20,
+        0,
+        height,
+      );
       shadowGradient.addColorStop(0, "rgba(0, 0, 0, 0.08)");
       shadowGradient.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = shadowGradient;
@@ -85,7 +99,12 @@ export default function SnowAccumulation() {
           const prev = snowPoints[i - 1];
           const cpX = (prev.x + p.x) / 2;
           const cpY = (prev.y + swayY) / 2;
-          ctx.quadraticCurveTo(prev.x, prev.y + Math.sin(time + (i - 1) * 0.5) * 0.5, cpX, cpY);
+          ctx.quadraticCurveTo(
+            prev.x,
+            prev.y + Math.sin(time + (i - 1) * 0.5) * 0.5,
+            cpX,
+            cpY,
+          );
         }
       }
       ctx.lineTo(width, height);

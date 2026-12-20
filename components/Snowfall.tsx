@@ -79,7 +79,7 @@ export default function Snowfall() {
           baseSpeedY = Math.random() * 0.3 + 0.15; // 0.15-0.45
           radius = Math.random() * 0.7 + 0.5; // 0.5-1.2px
           baseSpeedY = Math.random() * 0.2 + 0.1; // 0.1-0.3
-          opacity = Math.random() * 0.25 + 0.2; // 0.2-0.45
+          opacity = 1; // Completely opaque
           swayAmplitude = Math.random() * 8 + 4; // 4-12px sway
           swayFrequency = Math.random() * 0.0008 + 0.0004; // Slow sway
         } else if (layer === 1) {
@@ -88,7 +88,7 @@ export default function Snowfall() {
           baseSpeedY = Math.random() * 0.5 + 0.4; // 0.4-0.9
           radius = Math.random() * 1.4 + 1.2; // 1.2-2.6px
           baseSpeedY = Math.random() * 0.35 + 0.25; // 0.25-0.6
-          opacity = Math.random() * 0.3 + 0.45; // 0.45-0.75
+          opacity = 1; // Completely opaque
           swayAmplitude = Math.random() * 15 + 8; // 8-23px sway
           swayFrequency = Math.random() * 0.0012 + 0.0006; // Medium sway
         } else {
@@ -101,7 +101,7 @@ export default function Snowfall() {
               ? Math.random() * 2.5 + 5.5 // 5.5-8.0px
               : Math.random() * 2.2 + 2.2; // 2.2-4.4px
           baseSpeedY = Math.random() * 0.4 + 0.45; // 0.45-0.85
-          opacity = Math.random() * 0.25 + 0.65; // 0.65-0.9
+          opacity = 1; // Completely opaque
           swayAmplitude = Math.random() * 25 + 15; // 15-40px sway
           swayFrequency = Math.random() * 0.0018 + 0.0008; // Faster sway
         }
