@@ -18,100 +18,70 @@
   will-change: opacity, filter;
 }
 
-/* Multiple twinkle patterns for variety */
+/* Multiple twinkle patterns for variety - simplified drop-shadow for performance */
 @keyframes twinkle {
   0%, 100% {
     opacity: 0.85;
-    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor);
-  }
-  25% {
-    opacity: 1;
-    filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 14px currentColor) drop-shadow(0 0 24px currentColor) drop-shadow(0 0 32px currentColor);
+    filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px currentColor);
   }
   50% {
-    opacity: 0.75;
-    filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px currentColor);
-  }
-  75% {
-    opacity: 0.95;
-    filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 12px currentColor) drop-shadow(0 0 20px currentColor) drop-shadow(0 0 28px currentColor);
+    opacity: 1;
+    filter: drop-shadow(0 0 10px currentColor) drop-shadow(0 0 20px currentColor);
   }
 }
 
-/* Alternative twinkle - gentle pulse */
 @keyframes twinkleGentle {
   0%, 100% {
     opacity: 0.9;
-    filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 8px currentColor);
+    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 8px currentColor);
   }
   50% {
     opacity: 1;
-    filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 16px currentColor) drop-shadow(0 0 24px currentColor);
+    filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor);
   }
 }
 
-/* Alternative twinkle - bright sparkle */
 @keyframes twinkleSparkle {
   0%, 100% {
     opacity: 0.7;
-    filter: drop-shadow(0 0 2px currentColor) drop-shadow(0 0 6px currentColor);
+    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 8px currentColor);
   }
-  30% {
+  50% {
     opacity: 1;
-    filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 18px currentColor) drop-shadow(0 0 30px currentColor) drop-shadow(0 0 40px currentColor);
-  }
-  60% {
-    opacity: 0.85;
-    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor) drop-shadow(0 0 18px currentColor);
+    filter: drop-shadow(0 0 10px currentColor) drop-shadow(0 0 20px currentColor) drop-shadow(0 0 30px currentColor);
   }
 }
 
-/* Alternative twinkle - slow breathe */
 @keyframes twinkleBreathe {
   0%, 100% {
     opacity: 0.8;
-    filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 7px currentColor) drop-shadow(0 0 14px currentColor);
+    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 8px currentColor);
   }
   50% {
     opacity: 1;
-    filter: drop-shadow(0 0 7px currentColor) drop-shadow(0 0 16px currentColor) drop-shadow(0 0 28px currentColor) drop-shadow(0 0 36px currentColor);
+    filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor) drop-shadow(0 0 24px currentColor);
   }
 }
 
-/* Alternative twinkle - random flicker */
 @keyframes twinkleFlicker {
-  0% { opacity: 0.85; filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor); }
-  10% { opacity: 1; filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 14px currentColor) drop-shadow(0 0 22px currentColor); }
-  15% { opacity: 0.7; filter: drop-shadow(0 0 2px currentColor) drop-shadow(0 0 5px currentColor); }
-  25% { opacity: 0.95; filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 12px currentColor) drop-shadow(0 0 20px currentColor); }
-  35% { opacity: 0.8; filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 8px currentColor); }
-  50% { opacity: 1; filter: drop-shadow(0 0 7px currentColor) drop-shadow(0 0 16px currentColor) drop-shadow(0 0 26px currentColor); }
-  65% { opacity: 0.75; filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 7px currentColor); }
-  75% { opacity: 0.9; filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 11px currentColor) drop-shadow(0 0 18px currentColor); }
-  90% { opacity: 0.85; filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 9px currentColor); }
-  100% { opacity: 0.85; filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor); }
+  0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 8px currentColor); }
+  50% { opacity: 1; filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor); }
 }
 
-/* Steady glow - for some bulbs that don't twinkle much */
 @keyframes twinkleSteady {
   0%, 100% {
     opacity: 0.95;
-    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor) drop-shadow(0 0 18px currentColor);
+    filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px currentColor);
   }
   50% {
     opacity: 1;
-    filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 12px currentColor) drop-shadow(0 0 22px currentColor) drop-shadow(0 0 30px currentColor);
+    filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor);
   }
 }
 
 @keyframes gentleSway {
-  0%,
-  100% {
-    transform: rotate(-1.5deg);
-  }
-  50% {
-    transform: rotate(1.5deg);
-  }
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
 }
 
 .baubleGroup {
@@ -121,12 +91,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .baubleGroup {
-    animation: none;
-  }
+  .baubleGroup { animation: none; }
   .bulb {
     animation: none;
     opacity: 1;
-    filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 14px currentColor) drop-shadow(0 0 24px currentColor);
+    filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px currentColor);
   }
 }
