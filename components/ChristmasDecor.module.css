@@ -1,0 +1,132 @@
+.decorContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+  user-select: none;
+}
+
+.bulb {
+  opacity: 1;
+  transform-origin: center center;
+  animation: var(--animation-name, twinkle) var(--twinkle-duration, 3s) ease-in-out
+    var(--twinkle-delay, 0s) infinite;
+  will-change: opacity, filter;
+}
+
+/* Multiple twinkle patterns for variety */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor);
+  }
+  25% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 14px currentColor) drop-shadow(0 0 24px currentColor) drop-shadow(0 0 32px currentColor);
+  }
+  50% {
+    opacity: 0.75;
+    filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px currentColor);
+  }
+  75% {
+    opacity: 0.95;
+    filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 12px currentColor) drop-shadow(0 0 20px currentColor) drop-shadow(0 0 28px currentColor);
+  }
+}
+
+/* Alternative twinkle - gentle pulse */
+@keyframes twinkleGentle {
+  0%, 100% {
+    opacity: 0.9;
+    filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 8px currentColor);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 16px currentColor) drop-shadow(0 0 24px currentColor);
+  }
+}
+
+/* Alternative twinkle - bright sparkle */
+@keyframes twinkleSparkle {
+  0%, 100% {
+    opacity: 0.7;
+    filter: drop-shadow(0 0 2px currentColor) drop-shadow(0 0 6px currentColor);
+  }
+  30% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 18px currentColor) drop-shadow(0 0 30px currentColor) drop-shadow(0 0 40px currentColor);
+  }
+  60% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor) drop-shadow(0 0 18px currentColor);
+  }
+}
+
+/* Alternative twinkle - slow breathe */
+@keyframes twinkleBreathe {
+  0%, 100% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 7px currentColor) drop-shadow(0 0 14px currentColor);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 7px currentColor) drop-shadow(0 0 16px currentColor) drop-shadow(0 0 28px currentColor) drop-shadow(0 0 36px currentColor);
+  }
+}
+
+/* Alternative twinkle - random flicker */
+@keyframes twinkleFlicker {
+  0% { opacity: 0.85; filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor); }
+  10% { opacity: 1; filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 14px currentColor) drop-shadow(0 0 22px currentColor); }
+  15% { opacity: 0.7; filter: drop-shadow(0 0 2px currentColor) drop-shadow(0 0 5px currentColor); }
+  25% { opacity: 0.95; filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 12px currentColor) drop-shadow(0 0 20px currentColor); }
+  35% { opacity: 0.8; filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 8px currentColor); }
+  50% { opacity: 1; filter: drop-shadow(0 0 7px currentColor) drop-shadow(0 0 16px currentColor) drop-shadow(0 0 26px currentColor); }
+  65% { opacity: 0.75; filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 7px currentColor); }
+  75% { opacity: 0.9; filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 11px currentColor) drop-shadow(0 0 18px currentColor); }
+  90% { opacity: 0.85; filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 9px currentColor); }
+  100% { opacity: 0.85; filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor); }
+}
+
+/* Steady glow - for some bulbs that don't twinkle much */
+@keyframes twinkleSteady {
+  0%, 100% {
+    opacity: 0.95;
+    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor) drop-shadow(0 0 18px currentColor);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 12px currentColor) drop-shadow(0 0 22px currentColor) drop-shadow(0 0 30px currentColor);
+  }
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.baubleGroup {
+  transform-origin: top center;
+  animation: gentleSway var(--sway-duration, 6s) ease-in-out
+    var(--sway-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baubleGroup {
+    animation: none;
+  }
+  .bulb {
+    animation: none;
+    opacity: 1;
+    filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 14px currentColor) drop-shadow(0 0 24px currentColor);
+  }
+}

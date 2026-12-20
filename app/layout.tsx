@@ -12,6 +12,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import SnowfallWrapper from "@/components/SnowfallWrapper";
+import ChristmasDecor from "@/components/ChristmasDecor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -95,6 +96,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col relative">
         <SnowfallWrapper />
+        <ChristmasDecor />
         {children}
       </body>
     </html>
