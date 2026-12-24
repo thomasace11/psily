@@ -45,18 +45,18 @@ export default function Snowfall() {
   const isVisibleRef = useRef(false);
   const dprRef = useRef(1);
 
-  // Initialize snowflakes with natural variation
+  // Initialize snowflakes with natural variation - lightweight version
   const initSnowflakes = (width: number, height: number) => {
-    // 3 depth layers with different counts
+    // Reduced counts for performance - fewer, larger flakes
     const layerCounts = [
-      Math.floor((width * height) / 12000), // distant - more numerous, tiny
-      Math.floor((width * height) / 25000), // medium
-      Math.floor((width * height) / 45000), // foreground - fewer, larger
+      Math.floor((width * height) / 40000), // distant
+      Math.floor((width * height) / 80000), // medium
+      Math.floor((width * height) / 160000), // foreground
     ];
-    // Cap total particles for performance
+    // Cap total particles much lower for performance
     const total = Math.min(
       layerCounts[0] + layerCounts[1] + layerCounts[2],
-      240,
+      60,
     );
 
     const flakes: Snowflake[] = [];
@@ -66,7 +66,7 @@ export default function Snowfall() {
       const count = Math.min(layerCounts[layer], total - created);
 
       for (let i = 0; i < count; i++) {
-        // Layer properties
+        // Layer properties - larger sizes, slower speeds
         let radius: number;
         let baseSpeedY: number;
         let opacity: number;
@@ -74,36 +74,26 @@ export default function Snowfall() {
         let swayFrequency: number;
 
         if (layer === 0) {
-          // Distant - tiny, slow, many
-          radius = Math.random() * 0.6 + 0.4; // 0.4-1.0px
-          baseSpeedY = Math.random() * 0.3 + 0.15; // 0.15-0.45
-          radius = Math.random() * 0.7 + 0.5; // 0.5-1.2px
+          // Distant - larger, slow
+          radius = Math.random() * 2 + 1; // 1-3px
           baseSpeedY = Math.random() * 0.2 + 0.1; // 0.1-0.3
-          opacity = 1; // Completely opaque
-          swayAmplitude = Math.random() * 8 + 4; // 4-12px sway
-          swayFrequency = Math.random() * 0.0008 + 0.0004; // Slow sway
+          opacity = 1;
+          swayAmplitude = Math.random() * 6 + 3; // 3-9px sway
+          swayFrequency = Math.random() * 0.0006 + 0.0003; // Slow sway
         } else if (layer === 1) {
-          // Medium - visible, natural speed
-          radius = Math.random() * 0.8 + 1.0; // 1.0-1.8px
-          baseSpeedY = Math.random() * 0.5 + 0.4; // 0.4-0.9
-          radius = Math.random() * 1.4 + 1.2; // 1.2-2.6px
-          baseSpeedY = Math.random() * 0.35 + 0.25; // 0.25-0.6
-          opacity = 1; // Completely opaque
-          swayAmplitude = Math.random() * 15 + 8; // 8-23px sway
-          swayFrequency = Math.random() * 0.0012 + 0.0006; // Medium sway
+          // Medium - larger, slower
+          radius = Math.random() * 3 + 2; // 2-5px
+          baseSpeedY = Math.random() * 0.25 + 0.15; // 0.15-0.4
+          opacity = 1;
+          swayAmplitude = Math.random() * 10 + 5; // 5-15px sway
+          swayFrequency = Math.random() * 0.0009 + 0.0004; // Medium sway
         } else {
-          // Foreground - larger, faster, fewer
-          radius = Math.random() * 1.2 + 1.8; // 1.8-3.0px
-          baseSpeedY = Math.random() * 0.6 + 0.7; // 0.7-1.3
-          // Foreground - larger, faster, fewer (with occasional extra-large flakes)
-          radius =
-            Math.random() < 0.2
-              ? Math.random() * 2.5 + 5.5 // 5.5-8.0px
-              : Math.random() * 2.2 + 2.2; // 2.2-4.4px
-          baseSpeedY = Math.random() * 0.4 + 0.45; // 0.45-0.85
-          opacity = 1; // Completely opaque
-          swayAmplitude = Math.random() * 25 + 15; // 15-40px sway
-          swayFrequency = Math.random() * 0.0018 + 0.0008; // Faster sway
+          // Foreground - much larger, fewer, slower
+          radius = Math.random() * 4 + 3; // 3-7px
+          baseSpeedY = Math.random() * 0.3 + 0.2; // 0.2-0.5
+          opacity = 1;
+          swayAmplitude = Math.random() * 15 + 8; // 8-23px sway
+          swayFrequency = Math.random() * 0.0012 + 0.0005; // Slower sway
         }
 
         // Each flake gets unique movement characteristics
@@ -115,12 +105,12 @@ export default function Snowfall() {
           y: initialY,
           radius,
           speedY: baseSpeedY,
-          speedX: (Math.random() - 0.5) * 0.15, // Base drift
+          speedX: (Math.random() - 0.5) * 0.1, // Reduced drift
           opacity,
           swayAmplitude,
           swayFrequency,
           swayPhase: Math.random() * Math.PI * 2,
-          drift: (Math.random() - 0.5) * 0.08, // Persistent drift tendency
+          drift: (Math.random() - 0.5) * 0.05, // Reduced drift tendency
           layer,
         });
         created++;
@@ -256,8 +246,8 @@ export default function Snowfall() {
     const { width, height } = dimensionsRef.current;
     const dpr = dprRef.current;
 
-    // Target ~30 FPS for smooth scrolling
-    const frameInterval = 1000 / 30;
+    // Target ~20 FPS for lightweight performance
+    const frameInterval = 1000 / 20;
     let lastFrameTime = 0;
 
     const animate = (currentTime: number) => {

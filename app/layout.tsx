@@ -13,7 +13,6 @@ import {
 import "./globals.css";
 import SnowfallWrapper from "@/components/SnowfallWrapper";
 import ChristmasDecor from "@/components/ChristmasDecor";
-import SnowAccumulation from "@/components/SnowAccumulation";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -98,7 +97,6 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col relative">
         <SnowfallWrapper />
         <ChristmasDecor />
-        <SnowAccumulation />
         <div className="pt-11 flex-1">{children}</div>
       </body>
     </html>

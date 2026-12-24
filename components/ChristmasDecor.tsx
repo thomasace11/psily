@@ -1,22 +1,60 @@
 import type { CSSProperties } from "react";
 import styles from "./ChristmasDecor.module.css";
-import Image from "next/image";
 
 // Vibrant Christmas color palette
 const CHRISTMAS_COLORS = [
-  "#fff8c6", "#fff3a0", "#ffe870", "#ffd700", "#ffcc00", "#ffb300",
-  "#ffb84d", "#ffa040", "#ff8c00", "#ff7b00",
-  "#ff4d5a", "#ff3344", "#e62e3c", "#cc2233", "#ff6b6b",
-  "#4cd964", "#32d74b", "#28c840", "#1db938", "#00b33c",
-  "#4da6ff", "#3399ff", "#1a8cff", "#007fff", "#0066cc",
-  "#00e5ff", "#00d4ee", "#00c3dd", "#00b2cc", "#00a1bb",
-  "#b388ff", "#a077ff", "#8c66ff", "#7855ff", "#6444ff",
-  "#ff88cc", "#ff66b3", "#ff4499", "#ff2280", "#e61e73",
-  "#ffffff", "#f0f8ff", "#e8f0ff",
+  "#fff8c6",
+  "#fff3a0",
+  "#ffe870",
+  "#ffd700",
+  "#ffcc00",
+  "#ffb300",
+  "#ffb84d",
+  "#ffa040",
+  "#ff8c00",
+  "#ff7b00",
+  "#ff4d5a",
+  "#ff3344",
+  "#e62e3c",
+  "#cc2233",
+  "#ff6b6b",
+  "#4cd964",
+  "#32d74b",
+  "#28c840",
+  "#1db938",
+  "#00b33c",
+  "#4da6ff",
+  "#3399ff",
+  "#1a8cff",
+  "#007fff",
+  "#0066cc",
+  "#00e5ff",
+  "#00d4ee",
+  "#00c3dd",
+  "#00b2cc",
+  "#00a1bb",
+  "#b388ff",
+  "#a077ff",
+  "#8c66ff",
+  "#7855ff",
+  "#6444ff",
+  "#ff88cc",
+  "#ff66b3",
+  "#ff4499",
+  "#ff2280",
+  "#e61e73",
+  "#ffffff",
+  "#f0f8ff",
+  "#e8f0ff",
 ];
 
 const TWINKLE_ANIMATIONS = [
-  'twinkle', 'twinkleGentle', 'twinkleSparkle', 'twinkleBreathe', 'twinkleFlicker', 'twinkleSteady',
+  "twinkle",
+  "twinkleGentle",
+  "twinkleSparkle",
+  "twinkleBreathe",
+  "twinkleFlicker",
+  "twinkleSteady",
 ] as const;
 
 interface WireStrand {
@@ -33,14 +71,102 @@ interface WireStrand {
 }
 
 const WIRE_STRANDS: WireStrand[] = [
-  { id: 0, xStart: 0, xEnd: 1440, startY: 4, amplitude: 14, frequency: 0.003, phase: 0, bulbCount: 28, opacity: 0.35, strokeWidth: 1.1 },
-  { id: 1, xStart: 0, xEnd: 1440, startY: 10, amplitude: 18, frequency: 0.0025, phase: 1.5, bulbCount: 26, opacity: 0.3, strokeWidth: 1.0 },
-  { id: 2, xStart: 0, xEnd: 1440, startY: 16, amplitude: 22, frequency: 0.004, phase: 3.0, bulbCount: 24, opacity: 0.25, strokeWidth: 0.9 },
-  { id: 3, xStart: 0, xEnd: 320, startY: 6, amplitude: 12, frequency: 0.006, phase: 0.5, bulbCount: 12, opacity: 0.3, strokeWidth: 0.8 },
-  { id: 4, xStart: 1120, xEnd: 1440, startY: 6, amplitude: 12, frequency: 0.006, phase: 3.5, bulbCount: 12, opacity: 0.3, strokeWidth: 0.8 },
-  { id: 5, xStart: 200, xEnd: 1240, startY: 24, amplitude: 16, frequency: 0.003, phase: 2.0, bulbCount: 18, opacity: 0.2, strokeWidth: 0.85 },
-  { id: 6, xStart: 0, xEnd: 1440, startY: 2, amplitude: 6, frequency: 0.007, phase: 4.5, bulbCount: 20, opacity: 0.25, strokeWidth: 0.7 },
-  { id: 7, xStart: 0, xEnd: 1440, startY: 8, amplitude: 25, frequency: 0.002, phase: 0.8, bulbCount: 16, opacity: 0.22, strokeWidth: 0.9 },
+  {
+    id: 0,
+    xStart: 0,
+    xEnd: 1440,
+    startY: 4,
+    amplitude: 14,
+    frequency: 0.003,
+    phase: 0,
+    bulbCount: 28,
+    opacity: 0.35,
+    strokeWidth: 1.1,
+  },
+  {
+    id: 1,
+    xStart: 0,
+    xEnd: 1440,
+    startY: 10,
+    amplitude: 18,
+    frequency: 0.0025,
+    phase: 1.5,
+    bulbCount: 26,
+    opacity: 0.3,
+    strokeWidth: 1.0,
+  },
+  {
+    id: 2,
+    xStart: 0,
+    xEnd: 1440,
+    startY: 16,
+    amplitude: 22,
+    frequency: 0.004,
+    phase: 3.0,
+    bulbCount: 24,
+    opacity: 0.25,
+    strokeWidth: 0.9,
+  },
+  {
+    id: 3,
+    xStart: 0,
+    xEnd: 320,
+    startY: 6,
+    amplitude: 12,
+    frequency: 0.006,
+    phase: 0.5,
+    bulbCount: 12,
+    opacity: 0.3,
+    strokeWidth: 0.8,
+  },
+  {
+    id: 4,
+    xStart: 1120,
+    xEnd: 1440,
+    startY: 6,
+    amplitude: 12,
+    frequency: 0.006,
+    phase: 3.5,
+    bulbCount: 12,
+    opacity: 0.3,
+    strokeWidth: 0.8,
+  },
+  {
+    id: 5,
+    xStart: 200,
+    xEnd: 1240,
+    startY: 24,
+    amplitude: 16,
+    frequency: 0.003,
+    phase: 2.0,
+    bulbCount: 18,
+    opacity: 0.2,
+    strokeWidth: 0.85,
+  },
+  {
+    id: 6,
+    xStart: 0,
+    xEnd: 1440,
+    startY: 2,
+    amplitude: 6,
+    frequency: 0.007,
+    phase: 4.5,
+    bulbCount: 20,
+    opacity: 0.25,
+    strokeWidth: 0.7,
+  },
+  {
+    id: 7,
+    xStart: 0,
+    xEnd: 1440,
+    startY: 8,
+    amplitude: 25,
+    frequency: 0.002,
+    phase: 0.8,
+    bulbCount: 16,
+    opacity: 0.22,
+    strokeWidth: 0.9,
+  },
 ];
 
 interface BulbData {
@@ -51,7 +177,7 @@ interface BulbData {
   duration: string;
   delay: string;
   wireId: number;
-  animationType: typeof TWINKLE_ANIMATIONS[number];
+  animationType: (typeof TWINKLE_ANIMATIONS)[number];
   stringLength: number;
 }
 
@@ -61,16 +187,33 @@ function generateBulbs(): BulbData[] {
   WIRE_STRANDS.forEach((strand) => {
     for (let i = 0; i < strand.bulbCount; i++) {
       const baseProgress = i / (strand.bulbCount - 1);
-      const clusterFactor = Math.sin(baseProgress * Math.PI * 3.7) * 0.15 +
-                           Math.sin(baseProgress * Math.PI * 7.3) * 0.08;
-      const progress = Math.max(0, Math.min(1, baseProgress + clusterFactor * (1 / strand.bulbCount)));
+      const clusterFactor =
+        Math.sin(baseProgress * Math.PI * 3.7) * 0.15 +
+        Math.sin(baseProgress * Math.PI * 7.3) * 0.08;
+      const progress = Math.max(
+        0,
+        Math.min(1, baseProgress + clusterFactor * (1 / strand.bulbCount)),
+      );
 
       const x = strand.xStart + progress * (strand.xEnd - strand.xStart);
 
       let y = strand.startY;
-      y += Math.sin(progress * Math.PI * 2 * strand.frequency * 1440 + strand.phase) * strand.amplitude;
-      y += Math.sin(progress * Math.PI * 2 * strand.frequency * 1440 * 2.3 + strand.phase * 1.7) * (strand.amplitude * 0.3);
-      y += Math.sin(progress * Math.PI * 2 * strand.frequency * 1440 * 0.5 + strand.phase * 0.7) * (strand.amplitude * 0.15);
+      y +=
+        Math.sin(
+          progress * Math.PI * 2 * strand.frequency * 1440 + strand.phase,
+        ) * strand.amplitude;
+      y +=
+        Math.sin(
+          progress * Math.PI * 2 * strand.frequency * 1440 * 2.3 +
+            strand.phase * 1.7,
+        ) *
+        (strand.amplitude * 0.3);
+      y +=
+        Math.sin(
+          progress * Math.PI * 2 * strand.frequency * 1440 * 0.5 +
+            strand.phase * 0.7,
+        ) *
+        (strand.amplitude * 0.15);
 
       const jitterX = (Math.random() - 0.5) * 2;
       const jitterY = (Math.random() - 0.5) * 3;
@@ -82,24 +225,36 @@ function generateBulbs(): BulbData[] {
       else r = 5.0 + Math.random() * 1.8;
 
       const typeRand = Math.random();
-      const bulbType = typeRand < 0.75 ? 'round' : (typeRand < 0.92 ? 'teardrop' : 'star');
+      const bulbType =
+        typeRand < 0.75 ? "round" : typeRand < 0.92 ? "teardrop" : "star";
 
       const colorRand = Math.random();
       let color: string;
-      if (colorRand < 0.35) color = CHRISTMAS_COLORS[Math.floor(Math.random() * 6)];
-      else if (colorRand < 0.5) color = CHRISTMAS_COLORS[6 + Math.floor(Math.random() * 4)];
-      else if (colorRand < 0.62) color = CHRISTMAS_COLORS[10 + Math.floor(Math.random() * 5)];
-      else if (colorRand < 0.72) color = CHRISTMAS_COLORS[15 + Math.floor(Math.random() * 5)];
-      else if (colorRand < 0.8) color = CHRISTMAS_COLORS[20 + Math.floor(Math.random() * 5)];
-      else if (colorRand < 0.87) color = CHRISTMAS_COLORS[25 + Math.floor(Math.random() * 5)];
-      else if (colorRand < 0.93) color = CHRISTMAS_COLORS[30 + Math.floor(Math.random() * 5)];
-      else if (colorRand < 0.97) color = CHRISTMAS_COLORS[35 + Math.floor(Math.random() * 5)];
+      if (colorRand < 0.35)
+        color = CHRISTMAS_COLORS[Math.floor(Math.random() * 6)];
+      else if (colorRand < 0.5)
+        color = CHRISTMAS_COLORS[6 + Math.floor(Math.random() * 4)];
+      else if (colorRand < 0.62)
+        color = CHRISTMAS_COLORS[10 + Math.floor(Math.random() * 5)];
+      else if (colorRand < 0.72)
+        color = CHRISTMAS_COLORS[15 + Math.floor(Math.random() * 5)];
+      else if (colorRand < 0.8)
+        color = CHRISTMAS_COLORS[20 + Math.floor(Math.random() * 5)];
+      else if (colorRand < 0.87)
+        color = CHRISTMAS_COLORS[25 + Math.floor(Math.random() * 5)];
+      else if (colorRand < 0.93)
+        color = CHRISTMAS_COLORS[30 + Math.floor(Math.random() * 5)];
+      else if (colorRand < 0.97)
+        color = CHRISTMAS_COLORS[35 + Math.floor(Math.random() * 5)];
       else color = CHRISTMAS_COLORS[40 + Math.floor(Math.random() * 3)];
 
-      const duration = (2.0 + Math.random() * 3.0).toFixed(1) + 's';
-      const delay = (Math.random() * 4.0).toFixed(1) + 's';
+      const duration = (2.0 + Math.random() * 3.0).toFixed(1) + "s";
+      const delay = (Math.random() * 4.0).toFixed(1) + "s";
 
-      const animationType = TWINKLE_ANIMATIONS[Math.floor(Math.random() * TWINKLE_ANIMATIONS.length)];
+      const animationType =
+        TWINKLE_ANIMATIONS[
+          Math.floor(Math.random() * TWINKLE_ANIMATIONS.length)
+        ];
 
       const isShortString = Math.random() < 0.3;
       const stringLength = isShortString
@@ -125,7 +280,11 @@ function generateBulbs(): BulbData[] {
 
 const BULBS: BulbData[] = generateBulbs();
 
-function generateWirePaths(): Array<{ d: string; opacity: number; strokeWidth: number }> {
+function generateWirePaths(): Array<{
+  d: string;
+  opacity: number;
+  strokeWidth: number;
+}> {
   const paths: Array<{ d: string; opacity: number; strokeWidth: number }> = [];
 
   WIRE_STRANDS.forEach((strand) => {
@@ -137,9 +296,22 @@ function generateWirePaths(): Array<{ d: string; opacity: number; strokeWidth: n
       const x = strand.xStart + progress * (strand.xEnd - strand.xStart);
       let y = strand.startY;
 
-      y += Math.sin(progress * Math.PI * 2 * strand.frequency * 1440 + strand.phase) * strand.amplitude;
-      y += Math.sin(progress * Math.PI * 2 * strand.frequency * 1440 * 2.3 + strand.phase * 1.7) * (strand.amplitude * 0.3);
-      y += Math.sin(progress * Math.PI * 2 * strand.frequency * 1440 * 0.5 + strand.phase * 0.7) * (strand.amplitude * 0.15);
+      y +=
+        Math.sin(
+          progress * Math.PI * 2 * strand.frequency * 1440 + strand.phase,
+        ) * strand.amplitude;
+      y +=
+        Math.sin(
+          progress * Math.PI * 2 * strand.frequency * 1440 * 2.3 +
+            strand.phase * 1.7,
+        ) *
+        (strand.amplitude * 0.3);
+      y +=
+        Math.sin(
+          progress * Math.PI * 2 * strand.frequency * 1440 * 0.5 +
+            strand.phase * 0.7,
+        ) *
+        (strand.amplitude * 0.15);
 
       if (i === 1) d += ` Q${x},${y}`;
       else if (i === steps) d += ` ${x},${y}`;
@@ -155,40 +327,41 @@ function generateWirePaths(): Array<{ d: string; opacity: number; strokeWidth: n
 const WIRE_PATHS = generateWirePaths();
 
 const PINE_SPRIGS = [
-  25, 65, 115, 175, 230, 295, 355, 410, 475, 535, 595, 655, 715, 775, 835, 895, 955, 1015, 1075, 1135, 1195, 1255, 1315, 1375, 1415
+  25, 65, 115, 175, 230, 295, 355, 410, 475, 535, 595, 655, 715, 775, 835, 895,
+  955, 1015, 1075, 1135, 1195, 1255, 1315, 1375, 1415,
 ];
 
 const BERRIES = [
-  { cx: 38, cy: 6 }, { cx: 45, cy: 9 }, { cx: 128, cy: 5 }, { cx: 135, cy: 8 },
-  { cx: 242, cy: 7 }, { cx: 248, cy: 10 }, { cx: 368, cy: 6 }, { cx: 375, cy: 9 },
-  { cx: 492, cy: 5 }, { cx: 498, cy: 8 }, { cx: 612, cy: 7 }, { cx: 618, cy: 10 },
-  { cx: 738, cy: 6 }, { cx: 745, cy: 9 }, { cx: 858, cy: 5 }, { cx: 865, cy: 8 },
-  { cx: 978, cy: 7 }, { cx: 985, cy: 10 }, { cx: 1098, cy: 6 }, { cx: 1105, cy: 9 },
-  { cx: 1218, cy: 5 }, { cx: 1225, cy: 8 }, { cx: 1338, cy: 7 }, { cx: 1345, cy: 10 },
-  { cx: 185, cy: 18 }, { cx: 425, cy: 22 }, { cx: 665, cy: 19 }, { cx: 905, cy: 21 },
-  { cx: 1145, cy: 18 }, { cx: 1385, cy: 20 },
-];
-
-const LEFT_EDGE_DECOR = [
-  { rotate: "-2.5deg", offset: "-56px" },
-  { rotate: "2.5deg", offset: "-58px" },
-  { rotate: "-2deg", offset: "-55px" },
-  { rotate: "3deg", offset: "-57px" },
-  { rotate: "-2.5deg", offset: "-56px" },
-  { rotate: "2deg", offset: "-58px" },
-  { rotate: "-3deg", offset: "-57px" },
-  { rotate: "2.5deg", offset: "-55px" },
-];
-
-const RIGHT_EDGE_DECOR = [
-  { rotate: "2.5deg", offset: "-58px" },
-  { rotate: "-2.5deg", offset: "-60px" },
-  { rotate: "2deg", offset: "-57px" },
-  { rotate: "-3deg", offset: "-59px" },
-  { rotate: "2.5deg", offset: "-58px" },
-  { rotate: "-2deg", offset: "-60px" },
-  { rotate: "3deg", offset: "-57px" },
-  { rotate: "-2.5deg", offset: "-59px" },
+  { cx: 38, cy: 6 },
+  { cx: 45, cy: 9 },
+  { cx: 128, cy: 5 },
+  { cx: 135, cy: 8 },
+  { cx: 242, cy: 7 },
+  { cx: 248, cy: 10 },
+  { cx: 368, cy: 6 },
+  { cx: 375, cy: 9 },
+  { cx: 492, cy: 5 },
+  { cx: 498, cy: 8 },
+  { cx: 612, cy: 7 },
+  { cx: 618, cy: 10 },
+  { cx: 738, cy: 6 },
+  { cx: 745, cy: 9 },
+  { cx: 858, cy: 5 },
+  { cx: 865, cy: 8 },
+  { cx: 978, cy: 7 },
+  { cx: 985, cy: 10 },
+  { cx: 1098, cy: 6 },
+  { cx: 1105, cy: 9 },
+  { cx: 1218, cy: 5 },
+  { cx: 1225, cy: 8 },
+  { cx: 1338, cy: 7 },
+  { cx: 1345, cy: 10 },
+  { cx: 185, cy: 18 },
+  { cx: 425, cy: 22 },
+  { cx: 665, cy: 19 },
+  { cx: 905, cy: 21 },
+  { cx: 1145, cy: 18 },
+  { cx: 1385, cy: 20 },
 ];
 
 export default function ChristmasDecor() {
@@ -229,7 +402,9 @@ export default function ChristmasDecor() {
               cx={b.cx}
               cy={b.cy}
               r="2.2"
-              fill={i % 3 === 0 ? "#b83a48" : (i % 3 === 1 ? "#d44a56" : "#c03e4a")}
+              fill={
+                i % 3 === 0 ? "#b83a48" : i % 3 === 1 ? "#d44a56" : "#c03e4a"
+              }
               opacity="0.85"
             />
           ))}
@@ -277,7 +452,8 @@ export default function ChristmasDecor() {
                   }
                   transform={`translate(0, ${bulbCenterY - bulb.cy})`}
                 >
-                  {bulb.animationType === 'twinkleSteady' || bulb.animationType === 'twinkleGentle' ? (
+                  {bulb.animationType === "twinkleSteady" ||
+                  bulb.animationType === "twinkleGentle" ? (
                     <>
                       <circle
                         cx={bulb.cx}
@@ -344,20 +520,60 @@ export default function ChristmasDecor() {
         >
           <g
             className={styles.baubleGroup}
-            style={{ "--sway-duration": "6.5s", "--sway-delay": "0.2s" } as CSSProperties}
+            style={
+              {
+                "--sway-duration": "6.5s",
+                "--sway-delay": "0.2s",
+              } as CSSProperties
+            }
           >
-            <line x1="24" y1="0" x2="24" y2="46" stroke="#8c6d46" strokeWidth="0.9" opacity="0.65" />
-            <rect x="21.5" y="45" width="5" height="3" rx="0.8" fill="#c9a96e" />
+            <line
+              x1="24"
+              y1="0"
+              x2="24"
+              y2="46"
+              stroke="#8c6d46"
+              strokeWidth="0.9"
+              opacity="0.65"
+            />
+            <rect
+              x="21.5"
+              y="45"
+              width="5"
+              height="3"
+              rx="0.8"
+              fill="#c9a96e"
+            />
             <circle cx="24" cy="56" r="8" fill="#a83846" opacity="0.88" />
             <circle cx="21.5" cy="53.5" r="2" fill="#fff6e0" opacity="0.35" />
           </g>
 
           <g
             className={`${styles.baubleGroup} hidden sm:block`}
-            style={{ "--sway-duration": "7.4s", "--sway-delay": "1.1s" } as CSSProperties}
+            style={
+              {
+                "--sway-duration": "7.4s",
+                "--sway-delay": "1.1s",
+              } as CSSProperties
+            }
           >
-            <line x1="56" y1="0" x2="56" y2="28" stroke="#8c6d46" strokeWidth="0.9" opacity="0.6" />
-            <rect x="54" y="27" width="4" height="2.5" rx="0.8" fill="#c9a96e" />
+            <line
+              x1="56"
+              y1="0"
+              x2="56"
+              y2="28"
+              stroke="#8c6d46"
+              strokeWidth="0.9"
+              opacity="0.6"
+            />
+            <rect
+              x="54"
+              y="27"
+              width="4"
+              height="2.5"
+              rx="0.8"
+              fill="#c9a96e"
+            />
             <circle cx="56" cy="36" r="6.5" fill="#d9b978" opacity="0.88" />
             <circle cx="54" cy="34" r="1.6" fill="#ffffff" opacity="0.4" />
           </g>
@@ -370,61 +586,66 @@ export default function ChristmasDecor() {
         >
           <g
             className={`${styles.baubleGroup} hidden sm:block`}
-            style={{ "--sway-duration": "7.0s", "--sway-delay": "0.7s" } as CSSProperties}
+            style={
+              {
+                "--sway-duration": "7.0s",
+                "--sway-delay": "0.7s",
+              } as CSSProperties
+            }
           >
-            <line x1="34" y1="0" x2="34" y2="32" stroke="#8c6d46" strokeWidth="0.9" opacity="0.6" />
-            <rect x="32" y="31" width="4" height="2.5" rx="0.8" fill="#c9a96e" />
+            <line
+              x1="34"
+              y1="0"
+              x2="34"
+              y2="32"
+              stroke="#8c6d46"
+              strokeWidth="0.9"
+              opacity="0.6"
+            />
+            <rect
+              x="32"
+              y="31"
+              width="4"
+              height="2.5"
+              rx="0.8"
+              fill="#c9a96e"
+            />
             <circle cx="34" cy="40" r="6.5" fill="#4f7752" opacity="0.88" />
             <circle cx="32" cy="38" r="1.6" fill="#ffffff" opacity="0.35" />
           </g>
 
           <g
             className={styles.baubleGroup}
-            style={{ "--sway-duration": "6.2s", "--sway-delay": "1.6s" } as CSSProperties}
+            style={
+              {
+                "--sway-duration": "6.2s",
+                "--sway-delay": "1.6s",
+              } as CSSProperties
+            }
           >
-            <line x1="66" y1="0" x2="66" y2="52" stroke="#8c6d46" strokeWidth="0.9" opacity="0.65" />
-            <rect x="63.5" y="51" width="5" height="3" rx="0.8" fill="#c9a96e" />
+            <line
+              x1="66"
+              y1="0"
+              x2="66"
+              y2="52"
+              stroke="#8c6d46"
+              strokeWidth="0.9"
+              opacity="0.65"
+            />
+            <rect
+              x="63.5"
+              y="51"
+              width="5"
+              height="3"
+              rx="0.8"
+              fill="#c9a96e"
+            />
             <circle cx="66" cy="62" r="8" fill="#d9b978" opacity="0.9" />
             <circle cx="63.5" cy="59.5" r="2" fill="#ffffff" opacity="0.4" />
           </g>
         </svg>
       </div>
 
-      <div
-        className="fixed inset-0 pointer-events-none overflow-hidden z-40 select-none"
-        aria-hidden="true"
-      >
-        <div className="absolute top-0 bottom-0 left-0 flex flex-col justify-between m-0 p-0">
-          {LEFT_EDGE_DECOR.map((item, i) => (
-            <Image
-              key={`left-${i}`}
-              src="/christmas%20deco%20left.png"
-              alt=""
-              width={128}
-              height={128}
-              className="w-20 sm:w-28 md:w-32 h-auto block m-0 p-0 -my-2"
-              style={{
-                transform: `translateX(${item.offset}) rotate(${item.rotate})`,
-              }}
-            />
-          ))}
-        </div>
-        <div className="absolute top-0 bottom-0 right-0 flex flex-col justify-between m-0 p-0">
-          {RIGHT_EDGE_DECOR.map((item, i) => (
-            <Image
-              key={`right-${i}`}
-              src="/christmas%20deco%20right.png"
-              alt=""
-              width={128}
-              height={128}
-              className="w-20 sm:w-28 md:w-32 h-auto block m-0 p-0 -my-2"
-              style={{
-                transform: `translateX(${item.offset.replace("-", "")}) rotate(${item.rotate})`,
-              }}
-            />
-          ))}
-        </div>
-      </div>
     </>
   );
 }
